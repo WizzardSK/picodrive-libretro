@@ -107,7 +107,7 @@ static int mma_buf_len;
 
 // OPL3 output already rendered in this frame, in output samples
 static int opl_pos;
-static s32 opl_tmp[4][1024];
+static OPL3SAMPLE opl_tmp[4][1024];
 
 static int copera_irq_pending(void)
 {
@@ -140,7 +140,7 @@ PICO_INTERNAL int PicoCoperaIrqAck(void)
 
 static void opl3_render(int to)
 {
-  s32 *bufs[4] = { opl_tmp[0], opl_tmp[1], opl_tmp[2], opl_tmp[3] };
+  OPL3SAMPLE *bufs[4] = { opl_tmp[0], opl_tmp[1], opl_tmp[2], opl_tmp[3] };
   s16 *out;
   int len, i, stereo = PicoIn.opt & POPT_EN_STEREO ? 1 : 0;
 
