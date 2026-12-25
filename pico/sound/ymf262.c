@@ -57,19 +57,18 @@ differences between OPL2 and OPL3 shown in datasheets:
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-#include <stdint.h>
 #undef UINT8
 #undef UINT16
 #undef UINT32
 #undef INT8
 #undef INT16
 #undef INT32
-typedef uint8_t  UINT8;
-typedef uint16_t UINT16;
-typedef uint32_t UINT32;
-typedef int8_t   INT8;
-typedef int16_t  INT16;
-typedef int32_t  INT32;
+typedef unsigned char  UINT8;
+typedef unsigned short UINT16;
+typedef unsigned int   UINT32;
+typedef signed char    INT8;
+typedef signed short   INT16;
+typedef signed int     INT32; /* int, as MAME mixes the two */
 #include "ymf262.h"
 
 #ifndef M_PI
