@@ -57,6 +57,19 @@ differences between OPL2 and OPL3 shown in datasheets:
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <stdint.h>
+#undef UINT8
+#undef UINT16
+#undef UINT32
+#undef INT8
+#undef INT16
+#undef INT32
+typedef uint8_t  UINT8;
+typedef uint16_t UINT16;
+typedef uint32_t UINT32;
+typedef int8_t   INT8;
+typedef int16_t  INT16;
+typedef int32_t  INT32;
 #include "ymf262.h"
 
 #ifndef M_PI
