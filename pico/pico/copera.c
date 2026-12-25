@@ -155,9 +155,12 @@ static void opl3_render(int to)
       len = 1024;
     ymf262_update_one(opl3, bufs, len);
     for (i = 0; i < len; i++) {
-      // A and C left, B and D right
-      s32 l = (opl_tmp[0][i] + opl_tmp[2][i]) >> 1;
-      s32 r = (opl_tmp[1][i] + opl_tmp[3][i]) >> 1;
+      // A and C left, B and D right; the OPL3's output is quiet next to
+      // the PCM, so it is doubled
+      s32 l = (opl_tmp[0][i] + opl_tmp[2][i]) * 2;
+      s32 r = (opl_tmp[1][i] + opl_tmp[3][i]) * 2;
+      if (l > 32767) l = 32767; else if (l < -32768) l = -32768;
+      if (r > 32767) r = 32767; else if (r < -32768) r = -32768;
       if (stereo) {
         *out++ += l;
         *out++ += r;
